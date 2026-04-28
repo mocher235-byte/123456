@@ -1,297 +1,304 @@
-import React, { useState } from 'react';
-import { Facebook, MessageCircle, ExternalLink, Printer, MapPin, Phone } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金名補習班國小全科班課表</title>
+    <!-- 引入 React, ReactDOM, Babel, Tailwind CSS -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .schedule-table td {
+            min-height: 60px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+    <div id="root"></div>
 
-const App = () => {
-  const [selectedGrade, setSelectedGrade] = useState('一年級');
+    <script type="text/babel">
+        const { useState } = React;
 
-  const grades = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'];
+        // SVG Icons components to replace lucide-react in standalone HTML
+        const FacebookIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+        );
+        const MessageIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        );
+        const ExternalLinkIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        );
+        const PrinterIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        );
+        const MapPinIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        );
+        const PhoneIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        );
 
-  const logoUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEjV40WaSsKimSSchecwncWbhbWBwTw0--U0FKihQVhOjY5fjLBOFSAmHhrEX57psVwhchIUp5Pr3bK35aXknnA5w4sJNSsi6CImndpWk_AP4zyfS4VZsguctbBvnGwSaYlNhwm2lxcExefPDcJzKQqrobYsKIN-GA7daCBqGAQM3wUklGJcMF-6PyXzj_8";
-  const liveLogoUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEiZfm4VI-MMnLuqSU0xOgXwbWN-f3eN6F6Hn6rkbZes9wXfUw7655nIyo1LJ6QzA9cOv_j5wFfKW-gDTijB8NeuXVcZqvt93c-Mgiqn3KReMXtLJTczkM1PvTe_X0nLkTlMF_oXJnDUNmLACzognt2FkIU2A85MSRcQykKafbb8E-7xh1U9ZfW8_WYd6YY";
-
-  // Schedule Data based on uploaded images
-  const scheduleData = {
-    '一年級': {
-      times: [
-        { label: '接回 13:00', M: '午休', T: '學校上課', W: '午休', Th: '午休', F: '午休' },
-        { label: '13:00-16:00', M: ['國語課', '兒美發音課'], T: '學校上課', W: ['數學課', '級數美語'], Th: ['國語課', '兒美發音課'], F: ['數學課', '級數美語'] },
-        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
-        { label: '16:30-17:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
-      ],
-      footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
-      pickupTime: '17:30 之後 (建議接送時間)'
-    },
-    '二年級': {
-      times: [
-        { label: '接回 13:00', M: '午休', T: '學校上課', W: '午休', Th: '午休', F: '午休' },
-        { label: '13:00-16:00', M: ['兒美發音課', '國語課'], T: '學校上課', W: ['級數美語', '數學課'], Th: ['兒美發音課', '國語課'], F: ['級數美語', '數學課'] },
-        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
-        { label: '16:30-17:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
-      ],
-      footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
-      pickupTime: '17:30 之後 (建議接送時間)'
-    },
-    '三年級': {
-      times: [
-        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '午休' },
-        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['數學課', '級數美語'], Th: '學校上課', F: ['數學課', '級數美語'] },
-        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
-        { label: '16:30-17:30', M: '自然課', T: '國語課', W: '國數練習', Th: '社會課', F: '國數練習' },
-        { label: '17:30-18:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
-      ],
-      footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
-      pickupTime: '18:30 之後 (建議接送時間)'
-    },
-    '四年級': {
-      times: [
-        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '午休' },
-        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['全科練習', '自然課'], Th: '學校上課', F: ['全科練習', '社會課'] },
-        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
-        { label: '16:30-17:30', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
-        { label: '17:30-18:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
-      ],
-      footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
-      pickupTime: '18:30 之後 (建議接送時間)'
-    },
-    '五年級': {
-      times: [
-        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '學校上課' },
-        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['社會課', '自然課'], Th: '學校上課', F: '學校上課' },
-        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
-        { label: '16:30-18:00', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
-        { label: '18:00-19:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
-      ],
-      footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
-      pickupTime: '19:30 之後 (建議接送時間)'
-    },
-    '六年級': {
-      times: [
-        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '學校上課' },
-        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['社會課', '自然課'], Th: '學校上課', F: '學校上課' },
-        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
-        { label: '16:30-18:00', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
-        { label: '18:00-19:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
-      ],
-      footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
-      pickupTime: '19:30 之後 (建議接送時間)'
-    }
-  };
-
-  const currentData = scheduleData[selectedGrade];
-
-  const renderCell = (content) => {
-    if (content === '學校上課') {
-      return <div className="text-gray-400 italic rotate-[-45deg] flex justify-center items-center h-full">學校上課</div>;
-    }
-    if (Array.isArray(content)) {
-      return (
-        <div className="flex flex-col gap-1 w-full p-1">
-          {content.map((item, idx) => (
-            <div key={idx} className={`p-1 rounded text-sm text-center shadow-sm ${
-              item.includes('美語') || item.includes('發音') ? 'bg-purple-100 text-purple-800' : 
-              item.includes('國語') ? 'bg-red-50 text-red-700' :
-              item.includes('數學') ? 'bg-blue-50 text-blue-700' :
-              item.includes('自然') ? 'bg-green-50 text-green-700' :
-              item.includes('社會') ? 'bg-orange-50 text-orange-700' :
-              item.includes('午休') ? 'bg-cyan-50 text-cyan-700' : 'bg-gray-50'
-            }`}>
-              {item}
-            </div>
-          ))}
-        </div>
-      );
-    }
-    
-    let bgColor = 'bg-white';
-    let textColor = 'text-gray-800';
-    if (content === '午休') { bgColor = 'bg-cyan-50'; textColor = 'text-cyan-700'; }
-    if (content?.includes('練習')) { bgColor = 'bg-emerald-50'; textColor = 'text-emerald-700'; }
-    if (content?.includes('國語')) { bgColor = 'bg-red-50'; textColor = 'text-red-700'; }
-    if (content?.includes('數學')) { bgColor = 'bg-blue-50'; textColor = 'text-blue-700'; }
-    if (content?.includes('自然')) { bgColor = 'bg-green-50'; textColor = 'text-green-700'; }
-    if (content?.includes('社會')) { bgColor = 'bg-orange-50'; textColor = 'text-orange-700'; }
-    if (content?.includes('美語')) { bgColor = 'bg-purple-50'; textColor = 'text-purple-700'; }
-
-    return <div className={`p-2 rounded text-center w-full shadow-sm ${bgColor} ${textColor}`}>{content}</div>;
-  };
-
-  return (
-    <div className="min-h-screen bg-slate-100 p-4 md:p-8 font-sans text-gray-800">
-      {/* Floating 3D Actions */}
-      <div className="fixed right-6 bottom-32 flex flex-col gap-4 z-50">
-        <a href="https://www.facebook.com/jingmingliveabc" target="_blank" className="bg-blue-600 p-3 rounded-2xl shadow-[0_8px_0_0_rgba(29,78,216,1)] hover:translate-y-1 hover:shadow-[0_4px_0_0_rgba(29,78,216,1)] transition-all active:translate-y-[6px] active:shadow-none">
-          <Facebook className="text-white w-8 h-8" />
-        </a>
-        <a href="https://line.me/ti/p/vQcf6cONnl" target="_blank" className="bg-green-500 p-3 rounded-2xl shadow-[0_8px_0_0_rgba(22,163,74,1)] hover:translate-y-1 hover:shadow-[0_4px_0_0_rgba(22,163,74,1)] transition-all active:translate-y-[6px] active:shadow-none">
-          <MessageCircle className="text-white w-8 h-8" />
-        </a>
-      </div>
-
-      <div className="max-w-6xl mx-auto space-y-6">
-        {/* Header Block */}
-        <div className="bg-white rounded-3xl shadow-xl p-6 border-b-8 border-indigo-600 relative overflow-hidden">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
-            <div className="flex items-center gap-4">
-              <img src={logoUrl} alt="金名Logo" className="w-20 h-20 md:w-24 md:h-24 rounded-full shadow-md bg-white p-1" />
-              <div>
-                <h1 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-                  <span className="text-red-500">金名</span>
-                  <span className="text-indigo-600">文理補習班</span>
-                </h1>
-                <div className="mt-2 text-gray-500 space-y-1">
-                  <p className="flex items-center gap-1 text-sm"><MapPin size={14} /> 新竹縣竹北市國興街 28-1 號</p>
-                  <p className="flex items-center gap-1 text-sm"><Phone size={14} /> 03-6560002</p>
+        const PromoCard = ({ title, emoji, link, btnText, color }) => (
+            <div className="bg-white rounded-3xl p-6 shadow-lg border-b-4 border-gray-100 hover:border-indigo-200 transition-all group overflow-hidden relative">
+                <div className={`absolute top-0 right-0 w-20 h-20 opacity-10 rounded-full -mr-8 -mt-8 ${color}`}></div>
+                <div className="flex items-center gap-3 mb-4">
+                    <span className="text-3xl">{emoji}</span>
+                    <h3 className="text-lg font-black text-gray-800 leading-tight">{title}</h3>
                 </div>
-              </div>
-            </div>
-            
-            <div className="flex flex-col items-end gap-3">
-              <img src={liveLogoUrl} alt="Live互動美語" className="h-12 md:h-16" />
-              <button className="flex items-center gap-2 bg-gray-900 text-white px-4 py-2 rounded-xl text-sm hover:bg-gray-800 transition-colors shadow-lg">
-                <Printer size={16} /> 列印本頁
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Schedule Wrapper */}
-        <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200">
-          <div className="bg-indigo-50 p-6 flex flex-col md:flex-row justify-between items-center gap-4">
-            <h2 className="text-2xl font-bold text-indigo-900">國小全科班課表</h2>
-            <div className="flex flex-wrap justify-center gap-2 bg-white/50 p-2 rounded-2xl shadow-inner">
-              {grades.map(grade => (
-                <button
-                  key={grade}
-                  onClick={() => setSelectedGrade(grade)}
-                  className={`px-4 py-2 rounded-xl font-bold transition-all ${
-                    selectedGrade === grade
-                      ? 'bg-indigo-600 text-white shadow-md transform scale-105'
-                      : 'text-gray-500 hover:bg-indigo-100'
-                  }`}
+                <a 
+                    href={link} 
+                    target="_blank" 
+                    className={`flex items-center justify-between w-full ${color} text-white px-5 py-3 rounded-2xl font-bold shadow-lg transform group-hover:scale-105 transition-all active:scale-95`}
                 >
-                  {grade}
-                </button>
-              ))}
+                    {btnText}
+                    <ExternalLinkIcon />
+                </a>
             </div>
-          </div>
+        );
 
-          <div className="p-4 md:p-8 overflow-x-auto">
-            <table className="w-full min-w-[700px] border-separate border-spacing-2">
-              <thead>
-                <tr className="bg-indigo-600 text-white">
-                  <th className="p-4 rounded-tl-2xl rounded-bl-2xl w-24">時間 / 星期</th>
-                  <th className="p-4">一</th>
-                  <th className="p-4">二</th>
-                  <th className="p-4">三</th>
-                  <th className="p-4">四</th>
-                  <th className="p-4 rounded-tr-2xl rounded-br-2xl">五</th>
-                </tr>
-              </thead>
-              <tbody>
-                {currentData.times.map((row, idx) => (
-                  <tr key={idx}>
-                    <td className="bg-gray-50 p-3 rounded-xl font-bold text-center text-sm text-gray-500 shadow-sm border border-gray-100">
-                      {row.label}
-                    </td>
-                    {row.isBreak ? (
-                      <td colSpan={5} className="bg-yellow-100 p-2 rounded-xl text-center font-bold text-yellow-800 shadow-sm">
-                        {row.content}
-                      </td>
-                    ) : (
-                      <>
-                        <td className="p-1 align-middle">{renderCell(row.M)}</td>
-                        <td className="p-1 align-middle">{renderCell(row.T)}</td>
-                        <td className="p-1 align-middle">{renderCell(row.W)}</td>
-                        <td className="p-1 align-middle">{renderCell(row.Th)}</td>
-                        <td className="p-1 align-middle">{renderCell(row.F)}</td>
-                      </>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        const App = () => {
+            const [selectedGrade, setSelectedGrade] = useState('一年級');
+            const grades = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'];
 
-          <div className="bg-indigo-50 p-4 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center text-sm font-medium gap-4">
-            <div className="text-gray-600">
-              {currentData.footerNote}
-            </div>
-            <div className="bg-indigo-600 text-white px-6 py-2 rounded-full shadow-md animate-pulse">
-              {currentData.pickupTime}
-            </div>
-          </div>
-        </div>
+            const logoUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEjV40WaSsKimSSchecwncWbhbWBwTw0--U0FKihQVhOjY5fjLBOFSAmHhrEX57psVwhchIUp5Pr3bK35aXknnA5w4sJNSsi6CImndpWk_AP4zyfS4VZsguctbBvnGwSaYlNhwm2lxcExefPDcJzKQqrobYsKIN-GA7daCBqGAQM3wUklGJcMF-6PyXzj_8";
+            const liveLogoUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEiZfm4VI-MMnLuqSU0xOgXwbWN-f3eN6F6Hn6rkbZes9wXfUw7655nIyo1LJ6QzA9cOv_j5wFfKW-gDTijB8NeuXVcZqvt93c-Mgiqn3KReMXtLJTczkM1PvTe_X0nLkTlMF_oXJnDUNmLACzognt2FkIU2A85MSRcQykKafbb8E-7xh1U9ZfW8_WYd6YY";
 
-        {/* Promo Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <PromoCard 
-            title="升小一新生家長說明會" 
-            emoji="🎒" 
-            link="https://mocher235-byte.github.io/new/" 
-            btnText="立即預約" 
-            color="bg-orange-500" 
-          />
-          <PromoCard 
-            title="AI 科技教學體驗" 
-            emoji="🍎" 
-            link="https://mocher235-byte.github.io/apple/" 
-            btnText="了解詳情" 
-            color="bg-red-500" 
-          />
-          <PromoCard 
-            title="幼兒美語啟蒙班" 
-            emoji="🧸" 
-            link="https://mocher235-byte.github.io/kidsabc/" 
-            btnText="啟蒙對話" 
-            color="bg-pink-500" 
-          />
-          <PromoCard 
-            title="Live 時空旅行家｜暑期課程" 
-            emoji="🏖️" 
-            link="https://mocher235-byte.github.io/summer/" 
-            btnText="暑期報名" 
-            color="bg-blue-500" 
-          />
-          <PromoCard 
-            title="私中特訓班｜金名領航" 
-            emoji="🎯" 
-            link="https://mocher235-byte.github.io/jingming/" 
-            btnText="決勝曙光" 
-            color="bg-indigo-600" 
-          />
-          <PromoCard 
-            title="金名國中部課表" 
-            emoji="🎯" 
-            link="https://mocher235-byte.github.io/789/" 
-            btnText="點擊查閱" 
-            color="bg-slate-700" 
-          />
-        </div>
+            const scheduleData = {
+                '一年級': {
+                    times: [
+                        { label: '接回 13:00', M: '午休', T: '學校上課', W: '午休', Th: '午休', F: '午休' },
+                        { label: '13:00-16:00', M: ['國語課', '兒美發音課'], T: '學校上課', W: ['數學課', '級數美語'], Th: ['國語課', '兒美發音課'], F: ['數學課', '級數美語'] },
+                        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
+                        { label: '16:30-17:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
+                    ],
+                    footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
+                    pickupTime: '17:30 之後 (建議接送時間)'
+                },
+                '二年級': {
+                    times: [
+                        { label: '接回 13:00', M: '午休', T: '學校上課', W: '午休', Th: '午休', F: '午休' },
+                        { label: '13:00-16:00', M: ['兒美發音課', '國語課'], T: '學校上課', W: ['級數美語', '數學課'], Th: ['兒美發音課', '國語課'], F: ['級數美語', '數學課'] },
+                        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
+                        { label: '16:30-17:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
+                    ],
+                    footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
+                    pickupTime: '17:30 之後 (建議接送時間)'
+                },
+                '三年級': {
+                    times: [
+                        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '午休' },
+                        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['數學課', '級數美語'], Th: '學校上課', F: ['數學課', '級數美語'] },
+                        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
+                        { label: '16:30-17:30', M: '自然課', T: '國語課', W: '國數練習', Th: '社會課', F: '國數練習' },
+                        { label: '17:30-18:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
+                    ],
+                    footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
+                    pickupTime: '18:30 之後 (建議接送時間)'
+                },
+                '四年級': {
+                    times: [
+                        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '午休' },
+                        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['全科練習', '自然課'], Th: '學校上課', F: ['全科練習', '社會課'] },
+                        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
+                        { label: '16:30-17:30', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
+                        { label: '17:30-18:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
+                    ],
+                    footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
+                    pickupTime: '18:30 之後 (建議接送時間)'
+                },
+                '五年級': {
+                    times: [
+                        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '學校上課' },
+                        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['社會課', '自然課'], Th: '學校上課', F: '學校上課' },
+                        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
+                        { label: '16:30-18:00', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
+                        { label: '18:00-19:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
+                    ],
+                    footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
+                    pickupTime: '19:30 之後 (建議接送時間)'
+                },
+                '六年級': {
+                    times: [
+                        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '學校上課' },
+                        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['社會課', '自然課'], Th: '學校上課', F: '學校上課' },
+                        { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
+                        { label: '16:30-18:00', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
+                        { label: '18:00-19:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
+                    ],
+                    footerNote: '桌遊 / 閱讀 / 完成英文線上作業 / 全科複習',
+                    pickupTime: '19:30 之後 (建議接送時間)'
+                }
+            };
 
-        <footer className="py-12 text-center text-gray-400 text-sm">
-          <p>© 2026 Designed for Jingming Cram School • 金名文理補習班</p>
-        </footer>
-      </div>
-    </div>
-  );
-};
+            const currentData = scheduleData[selectedGrade];
 
-const PromoCard = ({ title, emoji, link, btnText, color }) => (
-  <div className="bg-white rounded-3xl p-6 shadow-lg border-b-4 border-gray-100 hover:border-indigo-200 transition-all group overflow-hidden relative">
-    <div className={`absolute top-0 right-0 w-20 h-20 opacity-10 rounded-full -mr-8 -mt-8 ${color}`}></div>
-    <div className="flex items-center gap-3 mb-4">
-      <span className="text-3xl">{emoji}</span>
-      <h3 className="text-lg font-black text-gray-800 leading-tight">{title}</h3>
-    </div>
-    <a 
-      href={link} 
-      target="_blank" 
-      className={`flex items-center justify-between w-full ${color} text-white px-5 py-3 rounded-2xl font-bold shadow-lg transform group-hover:scale-105 transition-all active:scale-95`}
-    >
-      {btnText}
-      <ExternalLink size={18} />
-    </a>
-  </div>
-);
+            const renderCell = (content) => {
+                if (content === '學校上課') {
+                    return <div className="text-gray-400 italic rotate-[-45deg] flex justify-center items-center h-full">學校上課</div>;
+                }
+                if (Array.isArray(content)) {
+                    return (
+                        <div className="flex flex-col gap-1 w-full p-1">
+                            {content.map((item, idx) => (
+                                <div key={idx} className={`p-1 rounded text-sm text-center shadow-sm ${
+                                    item.includes('美語') || item.includes('發音') ? 'bg-purple-100 text-purple-800' : 
+                                    item.includes('國語') ? 'bg-red-50 text-red-700' :
+                                    item.includes('數學') ? 'bg-blue-50 text-blue-700' :
+                                    item.includes('自然') ? 'bg-green-50 text-green-700' :
+                                    item.includes('社會') ? 'bg-orange-50 text-orange-700' :
+                                    item.includes('午休') ? 'bg-cyan-50 text-cyan-700' : 'bg-gray-50'
+                                }`}>
+                                    {item}
+                                </div>
+                            ))}
+                        </div>
+                    );
+                }
+                
+                let bgColor = 'bg-white';
+                let textColor = 'text-gray-800';
+                if (content === '午休') { bgColor = 'bg-cyan-50'; textColor = 'text-cyan-700'; }
+                if (content?.includes('練習')) { bgColor = 'bg-emerald-50'; textColor = 'text-emerald-700'; }
+                if (content?.includes('國語')) { bgColor = 'bg-red-50'; textColor = 'text-red-700'; }
+                if (content?.includes('數學')) { bgColor = 'bg-blue-50'; textColor = 'text-blue-700'; }
+                if (content?.includes('自然')) { bgColor = 'bg-green-50'; textColor = 'text-green-700'; }
+                if (content?.includes('社會')) { bgColor = 'bg-orange-50'; textColor = 'text-orange-700'; }
+                if (content?.includes('美語')) { bgColor = 'bg-purple-50'; textColor = 'text-purple-700'; }
 
-export default App;
+                return <div className={`p-2 rounded text-center w-full shadow-sm ${bgColor} ${textColor}`}>{content}</div>;
+            };
+
+            return (
+                <div className="min-h-screen p-4 md:p-8">
+                    {/* Floating 3D Actions */}
+                    <div className="fixed right-6 bottom-32 flex flex-col gap-4 z-50">
+                        <a href="https://www.facebook.com/jingmingliveabc" target="_blank" className="bg-blue-600 p-3 rounded-2xl shadow-[0_8px_0_0_rgba(29,78,216,1)] hover:translate-y-1 hover:shadow-[0_4px_0_0_rgba(29,78,216,1)] transition-all active:translate-y-[6px] active:shadow-none">
+                            <FacebookIcon />
+                        </a>
+                        <a href="https://line.me/ti/p/vQcf6cONnl" target="_blank" className="bg-green-500 p-3 rounded-2xl shadow-[0_8px_0_0_rgba(22,163,74,1)] hover:translate-y-1 hover:shadow-[0_4px_0_0_rgba(22,163,74,1)] transition-all active:translate-y-[6px] active:shadow-none">
+                            <MessageIcon />
+                        </a>
+                    </div>
+
+                    <div className="max-w-6xl mx-auto space-y-6">
+                        {/* Header Block */}
+                        <div className="bg-white rounded-3xl shadow-xl p-6 border-b-8 border-indigo-600 relative overflow-hidden">
+                            <div className="flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
+                                <div className="flex items-center gap-4">
+                                    <img src={logoUrl} alt="金名Logo" className="w-20 h-20 md:w-24 md:h-24 rounded-full shadow-md bg-white p-1" />
+                                    <div>
+                                        <h1 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight flex items-center gap-2">
+                                            <span className="text-red-500">金名</span>
+                                            <span className="text-indigo-600">文理補習班</span>
+                                        </h1>
+                                        <div className="mt-2 text-gray-500 space-y-1">
+                                            <p className="flex items-center gap-1 text-sm"><MapPinIcon /> 新竹縣竹北市國興街 28-1 號</p>
+                                            <p className="flex items-center gap-1 text-sm"><PhoneIcon /> 03-6560002</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col items-end gap-3">
+                                    <img src={liveLogoUrl} alt="Live互動美語" className="h-12 md:h-16" />
+                                    <button onClick={() => window.print()} className="flex items-center gap-2 bg-gray-900 text-white px-4 py-2 rounded-xl text-sm hover:bg-gray-800 transition-colors shadow-lg">
+                                        <PrinterIcon /> 列印本頁
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Schedule Wrapper */}
+                        <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200">
+                            <div className="bg-indigo-50 p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                                <h2 className="text-2xl font-bold text-indigo-900">國小全科班課表</h2>
+                                <div className="flex flex-wrap justify-center gap-2 bg-white/50 p-2 rounded-2xl shadow-inner">
+                                    {grades.map(grade => (
+                                        <button
+                                            key={grade}
+                                            onClick={() => setSelectedGrade(grade)}
+                                            className={`px-4 py-2 rounded-xl font-bold transition-all ${
+                                                selectedGrade === grade
+                                                    ? 'bg-indigo-600 text-white shadow-md transform scale-105'
+                                                    : 'text-gray-500 hover:bg-indigo-100'
+                                            }`}
+                                        >
+                                            {grade}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="p-4 md:p-8 overflow-x-auto">
+                                <table className="w-full min-w-[700px] border-separate border-spacing-2">
+                                    <thead>
+                                        <tr className="bg-indigo-600 text-white">
+                                            <th className="p-4 rounded-tl-2xl rounded-bl-2xl w-24">時間 / 星期</th>
+                                            <th className="p-4">一</th>
+                                            <th className="p-4">二</th>
+                                            <th className="p-4">三</th>
+                                            <th className="p-4">四</th>
+                                            <th className="p-4 rounded-tr-2xl rounded-br-2xl">五</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {currentData.times.map((row, idx) => (
+                                            <tr key={idx}>
+                                                <td className="bg-gray-50 p-3 rounded-xl font-bold text-center text-sm text-gray-500 shadow-sm border border-gray-100">
+                                                    {row.label}
+                                                </td>
+                                                {row.isBreak ? (
+                                                    <td colSpan={5} className="bg-yellow-100 p-2 rounded-xl text-center font-bold text-yellow-800 shadow-sm">
+                                                        {row.content}
+                                                    </td>
+                                                ) : (
+                                                    <React.Fragment>
+                                                        <td className="p-1 align-middle">{renderCell(row.M)}</td>
+                                                        <td className="p-1 align-middle">{renderCell(row.T)}</td>
+                                                        <td className="p-1 align-middle">{renderCell(row.W)}</td>
+                                                        <td className="p-1 align-middle">{renderCell(row.Th)}</td>
+                                                        <td className="p-1 align-middle">{renderCell(row.F)}</td>
+                                                    </React.Fragment>
+                                                )}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div className="bg-indigo-50 p-4 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center text-sm font-medium gap-4">
+                                <div className="text-gray-600">{currentData.footerNote}</div>
+                                <div className="bg-indigo-600 text-white px-6 py-2 rounded-full shadow-md">
+                                    {currentData.pickupTime}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Promo Section */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <PromoCard title="升小一新生家長說明會" emoji="🎒" link="https://mocher235-byte.github.io/new/" btnText="立即預約" color="bg-orange-500" />
+                            <PromoCard title="AI 科技教學體驗" emoji="🍎" link="https://mocher235-byte.github.io/apple/" btnText="了解詳情" color="bg-red-500" />
+                            <PromoCard title="幼兒美語啟蒙班" emoji="🧸" link="https://mocher235-byte.github.io/kidsabc/" btnText="啟蒙對話" color="bg-pink-500" />
+                            <PromoCard title="Live 時空旅行家｜暑期課程" emoji="🏖️" link="https://mocher235-byte.github.io/summer/" btnText="暑期報名" color="bg-blue-500" />
+                            <PromoCard title="私中特訓班｜金名領航" emoji="🎯" link="https://mocher235-byte.github.io/jingming/" btnText="決勝曙光" color="bg-indigo-600" />
+                            <PromoCard title="金名國中部課表" emoji="🎯" link="https://mocher235-byte.github.io/789/" btnText="點擊查閱" color="bg-slate-700" />
+                        </div>
+
+                        <footer className="py-12 text-center text-gray-400 text-sm">
+                            <p>© 2026 Designed for Jingming Cram School • 金名文理補習班</p>
+                        </footer>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
