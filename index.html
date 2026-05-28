@@ -70,11 +70,12 @@
             const logoUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEjV40WaSsKimSSchecwncWbhbWBwTw0--U0FKihQVhOjY5fjLBOFSAmHhrEX57psVwhchIUp5Pr3bK35aXknnA5w4sJNSsi6CImndpWk_AP4zyfS4VZsguctbBvnGwSaYlNhwm2lxcExefPDcJzKQqrobYsKIN-GA7daCBqGAQM3wUklGJcMF-6PyXzj_8";
             const liveLogoUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEiZfm4VI-MMnLuqSU0xOgXwbWN-f3eN6F6Hn6rkbZes9wXfUw7655nIyo1LJ6QzA9cOv_j5wFfKW-gDTijB8NeuXVcZqvt93c-Mgiqn3KReMXtLJTczkM1PvTe_X0nLkTlMF_oXJnDUNmLACzognt2FkIU2A85MSRcQykKafbb8E-7xh1U9ZfW8_WYd6YY";
 
+            // All grades' rest periods (午休) modified to end at 13:30, and core classes modified to start at 13:30
             const scheduleData = {
                 '一年級': {
                     times: [
-                        { label: '接回 13:00', M: '午休', T: '學校上課', W: '午休', Th: '午休', F: '午休' },
-                        { label: '13:00-16:00', M: ['國語課', '兒美發音課'], T: '學校上課', W: ['數學課', '級數美語'], Th: ['國語課', '兒美發音課'], F: ['數學課', '級數美語'] },
+                        { label: '接回 ~ 13:30', M: '午休', T: '學校上課', W: '午休', Th: '午休', F: '午休' },
+                        { label: '13:30-16:00', M: ['國語課', '兒美發音課'], T: '學校上課', W: ['數學課', '級數美語'], Th: ['國語課', '兒美發音課'], F: ['數學課', '級數美語'] },
                         { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
                         { label: '16:30-17:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
                     ],
@@ -83,8 +84,8 @@
                 },
                 '二年級': {
                     times: [
-                        { label: '接回 13:00', M: '午休', T: '學校上課', W: '午休', Th: '午休', F: '午休' },
-                        { label: '13:00-16:00', M: ['兒美發音課', '國語課'], T: '學校上課', W: ['級數美語', '數學課'], Th: ['兒美發音課', '國語課'], F: ['級數美語', '數學課'] },
+                        { label: '接回 ~ 13:30', M: '午休', T: '學校上課', W: '午休', Th: '午休', F: '午休' },
+                        { label: '13:30-16:00', M: ['兒美發音課', '國語課'], T: '學校上課', W: ['級數美語', '數學課'], Th: ['兒美發音課', '國語課'], F: ['級數美語', '數學課'] },
                         { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
                         { label: '16:30-17:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
                     ],
@@ -93,8 +94,8 @@
                 },
                 '三年級': {
                     times: [
-                        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '午休' },
-                        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['數學課', '級數美語'], Th: '學校上課', F: ['數學課', '級數美語'] },
+                        { label: '接回 ~ 13:30', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '午休' },
+                        { label: '13:30-16:00', M: '學校上課', T: '學校上課', W: ['數學課', '級數美語'], Th: '學校上課', F: ['數學課', '級數美語'] },
                         { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
                         { label: '16:30-17:30', M: '自然課', T: '國語課', W: '國數練習', Th: '社會課', F: '國數練習' },
                         { label: '17:30-18:30', M: '全科練習', T: '全科練習', W: '全科練習', Th: '全科練習', F: '全科練習' },
@@ -104,8 +105,8 @@
                 },
                 '四年級': {
                     times: [
-                        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '午休' },
-                        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['全科練習', '自然課'], Th: '學校上課', F: ['全科練習', '社會課'] },
+                        { label: '接回 ~ 13:30', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '午休' },
+                        { label: '13:30-16:00', M: '學校上課', T: '學校上課', W: ['全科練習', '自然課'], Th: '學校上課', F: ['全科練習', '社會課'] },
                         { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
                         { label: '16:30-17:30', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
                         { label: '17:30-18:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
@@ -115,8 +116,8 @@
                 },
                 '五年級': {
                     times: [
-                        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '學校上課' },
-                        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['社會課', '自然課'], Th: '學校上課', F: '學校上課' },
+                        { label: '接回 ~ 13:30', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '學校上課' },
+                        { label: '13:30-16:00', M: '學校上課', T: '學校上課', W: ['社會課', '自然課'], Th: '學校上課', F: '學校上課' },
                         { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
                         { label: '16:30-18:00', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
                         { label: '18:00-19:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
@@ -126,8 +127,8 @@
                 },
                 '六年級': {
                     times: [
-                        { label: '接回 13:00', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '學校上課' },
-                        { label: '13:00-16:00', M: '學校上課', T: '學校上課', W: ['社會課', '自然課'], Th: '學校上課', F: '學校上課' },
+                        { label: '接回 ~ 13:30', M: '學校上課', T: '學校上課', W: '午休', Th: '學校上課', F: '學校上課' },
+                        { label: '13:30-16:00', M: '學校上課', T: '學校上課', W: ['社會課', '自然課'], Th: '學校上課', F: '學校上課' },
                         { label: '16:00-16:30', isBreak: true, content: '精緻點心時間' },
                         { label: '16:30-18:00', M: '數學課', T: '國語課', W: '國數練習', Th: '數學課', F: '國數練習' },
                         { label: '18:00-19:30', M: '全科練習', T: '全科練習', W: '級數美語', Th: '全科練習', F: '級數美語' },
@@ -177,12 +178,12 @@
 
             return (
                 <div className="min-h-screen p-4 md:p-8">
-                    {/* Floating 3D Actions */}
+                    {/* Floating Actions */}
                     <div className="fixed right-6 bottom-32 flex flex-col gap-4 z-50">
-                        <a href="https://www.facebook.com/jingmingliveabc" target="_blank" className="bg-blue-600 p-3 rounded-2xl shadow-[0_8px_0_0_rgba(29,78,216,1)] hover:translate-y-1 hover:shadow-[0_4px_0_0_rgba(29,78,216,1)] transition-all active:translate-y-[6px] active:shadow-none">
+                        <a href="https://www.facebook.com/jingmingliveabc" target="_blank" className="bg-blue-600 p-3 rounded-2xl shadow-[0_8px_0_0_rgba(29,78,216,1)] hover:translate-y-1 hover:shadow-[0_4px_0_0_rgba(29,78,216,1)] transition-all active:translate-y-[6px] active:shadow-none text-white">
                             <FacebookIcon />
                         </a>
-                        <a href="https://line.me/ti/p/vQcf6cONnl" target="_blank" className="bg-green-500 p-3 rounded-2xl shadow-[0_8px_0_0_rgba(22,163,74,1)] hover:translate-y-1 hover:shadow-[0_4px_0_0_rgba(22,163,74,1)] transition-all active:translate-y-[6px] active:shadow-none">
+                        <a href="https://line.me/ti/p/vQcf6cONnl" target="_blank" className="bg-green-500 p-3 rounded-2xl shadow-[0_8px_0_0_rgba(22,163,74,1)] hover:translate-y-1 hover:shadow-[0_4px_0_0_rgba(22,163,74,1)] transition-all active:translate-y-[6px] active:shadow-none text-white">
                             <MessageIcon />
                         </a>
                     </div>
@@ -238,7 +239,7 @@
                                 <table className="w-full min-w-[700px] border-separate border-spacing-2">
                                     <thead>
                                         <tr className="bg-indigo-600 text-white">
-                                            <th className="p-4 rounded-tl-2xl rounded-bl-2xl w-24">時間 / 星期</th>
+                                            <th className="p-4 rounded-tl-2xl rounded-bl-2xl w-28">時間 / 星期</th>
                                             <th className="p-4">一</th>
                                             <th className="p-4">二</th>
                                             <th className="p-4">三</th>
@@ -289,6 +290,59 @@
                             <PromoCard title="金名國中部課表" emoji="🎯" link="https://mocher235-byte.github.io/789/" btnText="點擊查閱" color="bg-slate-700" />
                         </div>
 
+                        {}
+                        {/* 升私中特訓班 精選特色介紹專區 */}
+                        <div className="bg-gradient-to-r from-indigo-900 to-slate-900 text-white rounded-3xl p-8 shadow-xl border-t-8 border-indigo-500 overflow-hidden relative mt-8">
+                            <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-x-12 translate-y-12 select-none">
+                                <span className="text-[12rem] leading-none">🎯</span>
+                            </div>
+                            <div className="relative z-10">
+                                <span className="bg-amber-400 text-slate-900 text-xs font-black uppercase px-3 py-1 rounded-full tracking-wider">最新強檔招生</span>
+                                <h3 className="text-2xl md:text-3xl font-black mt-3 mb-4 tracking-tight flex items-center gap-2">
+                                    🎯 升私中特訓班 — 領航明星中學的第一步
+                                </h3>
+                                <p className="text-slate-300 max-w-3xl text-base leading-relaxed mb-6">
+                                    專為中年級（小三、小四）、高年級（小五、小六）升學規劃量身打造。金名資深名師團隊結合「國語文理解、數學邏輯、核心科普素養與英檢」五大學科系統，
+                                    提供最具效率的解題策略。引導孩子在有限的時間內突破盲點，輕鬆應對各大私中入學甄選，邁向理想學習目標！
+                                </p>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                                    <div className="bg-white/10 p-4 rounded-2xl flex items-start gap-3">
+                                        <span className="text-2xl">🏆</span>
+                                        <div>
+                                            <h4 className="font-bold text-white text-base">輝煌榜單見證</h4>
+                                            <p className="text-xs text-slate-300 mt-1">累積多年成功輔導經驗，無數菁英口碑推薦</p>
+                                        </div>
+                                    </div>
+                                    <div className="bg-white/10 p-4 rounded-2xl flex items-start gap-3">
+                                        <span className="text-2xl">📚</span>
+                                        <div>
+                                            <h4 className="font-bold text-white text-base">素養導向教材</h4>
+                                            <p className="text-xs text-slate-300 mt-1">涵蓋近年最新素養考題，精準掌握出題方向</p>
+                                        </div>
+                                    </div>
+                                    <div className="bg-white/10 p-4 rounded-2xl flex items-start gap-3">
+                                        <span className="text-2xl">⚡</span>
+                                        <div>
+                                            <h4 className="font-bold text-white text-base">高效應試技巧</h4>
+                                            <p className="text-xs text-slate-300 mt-1">突破傳統框架思維，訓練學生秒懂解題關鍵</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col sm:flex-row items-center gap-4">
+                                    <a 
+                                        href="https://mocher235-byte.github.io/jingming/" 
+                                        target="_blank" 
+                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-900 font-extrabold px-8 py-4 rounded-2xl shadow-lg hover:from-amber-300 hover:to-yellow-400 transition-all transform hover:-translate-y-1 active:translate-y-0 text-center"
+                                    >
+                                        前往了解 升私中特訓班 課程規劃
+                                        <ExternalLinkIcon />
+                                    </a>
+                                    <span className="text-xs text-slate-400">點擊按鈕探索金名優勢課程，提前搶佔優質學習跑道！</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Footer Block */}
                         <footer className="py-12 text-center text-gray-400 text-sm">
                             <p>© 2026 Designed for Jingming Cram School • 金名文理補習班</p>
                         </footer>
